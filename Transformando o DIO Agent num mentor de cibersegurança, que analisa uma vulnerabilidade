@@ -1,0 +1,72 @@
+# 🛡️ DIO Agent — Especialização em Cibersegurança (AppSec & Análise de Vulnerabilidades)
+
+> Evolução do projeto base [DIO Agent](https://github.com) para atuar como um **Mentor de Cibersegurança**, capaz de investigar contextos, avaliar riscos e orientar correções de forma estruturada e defensiva.
+
+---
+
+## 🎯 Sobre a Especialização (E Por Que Ela Importa)
+
+Diferente de um chat genérico que entrega respostas prontas ou comandos sem contexto, um profissional de segurança **investiga antes de agir**. 
+
+Neste projeto, especializei o **DIO Agent** utilizando apenas engenharia de contexto em arquivos Markdown (sem retreinamento de modelos). Agora, ao se deparar com uma dúvida ou falha de segurança, o agente:
+1. **Faz perguntas de diagnóstico** para entender o ambiente e o cenário antes de sugerir qualquer ação.
+2. **Avalia o risco** considerando Impacto, Probabilidade e Severidade.
+3. **Orienta a mitigação** de forma educativa e defensiva, alinhada às boas práticas de mercado (como OWASP e MITRE ATT&CK).
+
+---
+
+## 🗂️ Arquivos Criados e Alterados
+
+Para transformar o agente em um especialista de segurança, a seguinte estrutura foi adicionada/modificada no repositório:
+
+* **`skills/vulnerability-analysis/SKILL.md` *(Criado)*** — Roteiro passo a passo que ensina o agente a conduzir uma análise de vulnerabilidades: coletar contexto, classificar a severidade, mapear o risco e guiar a correção sem entregar respostas prontas.
+* **`skills/vulnerability-analysis/README.md` *(Criado)*** — Documentação legível explicando o objetivo da skill e exemplos de como acioná-la.
+* **`agent/knowledge/security-basics.md` *(Criado)*** — Base de conhecimento fundamental contendo conceitos de Ameaça, Vulnerabilidade, Risco, a tríade **CID** (Confidencialidade, Integridade e Disponibilidade) e boas práticas de desenvolvimento seguro.
+* **`agent/persona.md` *(Alterado)*** — Ajuste no tom de voz e postura do agente para adotar uma abordagem analítica, cautelosa, ética e focada em defesa cibernética.
+* **`AGENTS.md` *(Alterado)*** — Atualização da tabela principal de habilidades (*skills*) para que o harness reconheça automaticamente quando acionar a nova skill de análise de vulnerabilidades.
+
+---
+
+## 🚀 Melhoria Implementada (Evolução do Projeto)
+
+Além de reproduzir o fluxo base proposto nas aulas, implementei a seguinte melhoria:
+* **Padronização do Relatório de Risco (Matriz de Severidade):** Configurei a skill para que toda análise concluída apresente um resumo estruturado contendo **Impacto**, **Probabilidade**, **Severidade Final (Baixa, Média, Alta ou Crítica)** e **Técnica Relacionada (MITRE ATT&CK / CWE)**, facilitando a comparação entre diferentes cenários de falha.
+*(Nota: Caso você tenha escolhido outra melhoria — como uma skill de trilha de estudos ou checklist DevSecOps — basta substituir este parágrafo pela sua escolha!)*
+
+---
+
+## ⚙️ Como Executar o Agente Localmente
+
+1. **Instale um Harness compatível** (como o [Hermes](https://nousresearch.com) ou [Google Antigravity](https://antigravity.google)).
+2. **Clone este repositório** para a sua máquina:
+   ```bash
+   git clone https://github.com
+   ```
+3. **Acesse a pasta raiz do projeto** pelo terminal *(importante: o harness precisa ser iniciado dentro da pasta onde está o arquivo `AGENTS.md`)*:
+   ```bash
+   cd SEU-REPOSITORIO
+   ```
+4. **Inicie o harness** (ex: `hermes`) e teste com cenários de laboratório, como:
+   * *"Analise o arquivo `app.py` em busca de falhas de segurança."*
+   * *"Tenho um servidor Ubuntu de laboratório exposto na internet, como devo avaliar os riscos?"*
+
+---
+
+## 📸 Evidências e Testes em Laboratório
+
+*(Substitua os placeholders abaixo pelos prints reais dos seus testes)*
+
+### 1. Detecção e Correção de SQL Injection (`app.py`)
+> Teste realizado em ambiente local demonstrando a identificação da falha de concatenação de string em consulta SQL, mapeamento no MITRE ATT&CK e validação após a aplicação de consultas parametrizadas (*Prepared Statements*).
+
+![Análise do app.py](prints/analise-app-py.png)
+
+### 2. Investigação de Contexto (Antes vs. Depois)
+> Demonstração do agente fazendo perguntas de diagnóstico sobre um servidor exposto antes de sugerir medidas de mitigação, seguindo as regras da `SKILL.md`.
+
+![Perguntas de Contexto do Agente](prints/perguntas-contexto.png)
+
+---
+
+## 🛡️ Aviso Ético
+Todos os códigos vulneráveis (como o `app.py`) e cenários de infraestrutura utilizados nos testes deste repositório foram executados exclusivamente em **ambiente local de laboratório**, com fins estritamente educacionais e defensivos.
